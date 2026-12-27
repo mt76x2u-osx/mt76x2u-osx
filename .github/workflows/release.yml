@@ -3,7 +3,7 @@
 # its provenance, and puts it on a *draft* GitHub release for a person to
 # publish. Anyone can check that a download came from this repository:
 #
-#   gh attestation verify mt76-osx-0.1.0.dmg -R mt76-osx/mt76-osx
+#   gh attestation verify mt76-osx-0.1.0.dmg -R mt76x2u-osx/mt76x2u-osx
 #
 # It holds the signing keys, so it runs only on a push to a release/** branch
 # (which a fork cannot create), in the "release" environment, whose secrets
@@ -66,12 +66,12 @@ jobs:
           Or from Terminal:
 
           ```sh
-          curl -fsSLO https://github.com/mt76-osx/mt76-osx/releases/latest/download/mt76-osx-macos-arm64.tar.gz
+          curl -fsSLO https://github.com/mt76x2u-osx/mt76x2u-osx/releases/latest/download/mt76-osx-macos-arm64.tar.gz
           tar -xzf mt76-osx-macos-arm64.tar.gz
           cd mt76-osx-*/ && sudo ./install.sh
           ```
 
-          Full instructions: https://mt76-osx.github.io
+          Full instructions: https://mt76x2u-osx.github.io
           EOF
 
       - name: Import the signing identity into a throwaway keychain
@@ -155,7 +155,7 @@ jobs:
             exit 1
           fi
           gh release create "$TAG" --repo "$REPO" --draft --target "$GITHUB_SHA" \
-            --title "mt76-osx $VERSION" --notes-file "$RUNNER_TEMP/notes.md" \
+            --title "mt76x2u-osx $VERSION" --notes-file "$RUNNER_TEMP/notes.md" \
             "dist/mt76-osx-$VERSION.dmg" dist/mt76-osx-latest.dmg \
             dist/mt76-osx-macos-arm64.tar.gz \
             "dist/mt76-osx-$VERSION-source.tar.gz" dist/SHA256SUMS dist/appcast.xml

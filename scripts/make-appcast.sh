@@ -14,7 +14,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="$(tr -d ' \n' < "$ROOT/VERSION")"
-REPO_URL="https://github.com/mt76-osx/mt76-osx"
+REPO_URL="https://github.com/mt76x2u-osx/mt76x2u-osx"
 DMG="$ROOT/dist/mt76-osx-$VERSION.dmg"
 SPARKLE="$("$ROOT/scripts/fetch-sparkle.sh")"
 STAGE="$ROOT/build/appcast"
@@ -34,7 +34,7 @@ else
 fi
 "$SPARKLE/bin/generate_appcast" "${KEY_ARGS[@]}" \
 	--download-url-prefix "$REPO_URL/releases/download/v$VERSION/" \
-	--link https://mt76-osx.github.io \
+	--link https://mt76x2u-osx.github.io \
 	--embed-release-notes --maximum-deltas 0 \
 	-o "$ROOT/dist/appcast.xml" "$STAGE"
 

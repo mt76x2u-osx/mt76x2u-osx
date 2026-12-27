@@ -1,16 +1,20 @@
-# mt76-osx
+<p align="center"><img src="docs/images/icon.png" width="128" alt="mt76x2u-osx icon"></p>
+
+<h1 align="center">mt76x2u-osx</h1>
 
 A macOS driver for MediaTek MT7612U / MT76x2U USB Wi-Fi adapters, ported from
 the Linux `mt76` driver. It runs on Apple silicon with System Integrity
 Protection left on, and needs no kernel extension.
 
-Website and full instructions: **https://mt76-osx.github.io**
+<p align="center"><img src="docs/images/panel.png" width="366" alt="The menu bar panel, connected, with the networks in range"></p>
+
+Website and full instructions: **https://mt76x2u-osx.github.io**
 
 ## Install
 
 On an Apple silicon Mac with macOS 14 or later:
 
-1. Download [mt76-osx-latest.dmg](https://github.com/mt76-osx/mt76-osx/releases/latest/download/mt76-osx-latest.dmg)
+1. Download [mt76-osx-latest.dmg](https://github.com/mt76x2u-osx/mt76x2u-osx/releases/latest/download/mt76-osx-latest.dmg)
    and drag **MT76** to Applications.
 2. Open MT76 from Applications. A Wi-Fi icon appears in the menu bar.
 3. Choose **Install Driver…** there and enter an administrator password.
@@ -23,7 +27,7 @@ update it asks for the password once more to bring the driver up to date.
 Or from Terminal:
 
 ```sh
-curl -fsSLO https://github.com/mt76-osx/mt76-osx/releases/latest/download/mt76-osx-macos-arm64.tar.gz
+curl -fsSLO https://github.com/mt76x2u-osx/mt76x2u-osx/releases/latest/download/mt76-osx-macos-arm64.tar.gz
 tar -xzf mt76-osx-macos-arm64.tar.gz
 cd mt76-osx-*/ && sudo ./install.sh
 ```
@@ -145,7 +149,9 @@ a Developer ID and the hardened runtime, notarizes and staples the app and the
 disk image, runs the same tests as every push, attests the files' provenance
 and puts them on a draft GitHub release with a source bundle. Publish the draft
 to ship it.
-Check a download with `gh attestation verify mt76-osx-latest.dmg -R mt76-osx/mt76-osx`.
+Check a download with `gh attestation verify mt76-osx-latest.dmg -R mt76x2u-osx/mt76x2u-osx`.
+Releases up to 0.1.4 were built when the project was called mt76-osx: check
+those with `-R mt76-osx/mt76-osx`.
 
 `scripts/package.sh` does the same locally: with `MACOS_SIGNING_IDENTITY` and an
 App Store Connect API key in `scripts/release.env` (see
