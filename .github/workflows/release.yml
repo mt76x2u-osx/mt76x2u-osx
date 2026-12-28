@@ -38,7 +38,7 @@ concurrency:
 
 jobs:
   release:
-    runs-on: macos-26
+    runs-on: macos-latest
     environment: release
     timeout-minutes: 90
     steps:
