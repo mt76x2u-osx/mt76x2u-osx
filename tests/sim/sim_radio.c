@@ -41,6 +41,7 @@ struct mt_dev {
 	void *ctx;
 	volatile bool stopping;
 	int freq;
+	bool joined;	/* between mt_dev_sta_add() and _remove() */
 	uint16_t seq;
 	struct sim_key pair, group[4];
 	uint64_t tx_pn;
@@ -169,11 +170,16 @@ void mt_dev_mac_check(mt_dev *d) {}
 void mt_dev_set_bssid(mt_dev *d, const uint8_t *bssid) {}
 void mt_dev_set_bss_params(mt_dev *d, bool a, bool b, bool c, uint16_t m) {}
 void mt_dev_set_edca(mt_dev *d, enum mt_ac ac, int a, int b, int c, int t) {}
-void mt_dev_sta_add(mt_dev *d, const uint8_t addr[6]) {}
 void mt_dev_set_rx_ba(mt_dev *d, int tid, bool on) {}
+
+void mt_dev_sta_add(mt_dev *d, const uint8_t addr[6])
+{
+	d->joined = true;
+}
 
 void mt_dev_sta_remove(mt_dev *d)
 {
+	d->joined = false;
 	memset(&d->pair, 0, sizeof(d->pair));
 	memset(d->group, 0, sizeof(d->group));
 }
@@ -278,9 +284,10 @@ int mt_dev_parse_rx(mt_dev *d, uint8_t *buf, size_t len, struct mt_rx_info *out)
 	idx = buf[hdrlen + 3] >> 6;
 	k = (buf[4] & 1) ? &d->group[idx] : &d->pair;
 	if (!k->set || k->cipher != MT_CIPHER_CCMP) {
-		/* A broadcast on its way while the station connects or leaves
-		 * is nothing odd. There is no pairwise key then either. */
-		if ((buf[4] & 1) && !d->pair.set)
+		/* What the access point sent before it heard that the station
+		 * left is nothing odd, nor is a broadcast while the station
+		 * connects, when there is no pairwise key either. */
+		if (!d->joined || ((buf[4] & 1) && !d->pair.set))
 			return 0;
 		fprintf(stderr, "sim: protected frame, no key %d (%s, seq %u)\n", idx,
 			(buf[4] & 1) ? "group" : "pairwise",
